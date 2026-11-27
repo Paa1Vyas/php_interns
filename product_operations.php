@@ -3,6 +3,7 @@ include_once './db/conn.php';
 if($_GET && $_GET['action']){
     $action = $_GET['action'];
     $id = $_GET['id'];
+    // 26/11/2026 - PV - I added Soft Delete and Permanent Delete Functionality for Products  
     if($action == 'delete'){
         $sql = "UPDATE products SET deleted = 1 WHERE id = ?";
         $stmt = $connect->prepare($sql);
@@ -25,7 +26,6 @@ if($_GET && $_GET['action']){
             echo "Error deleting product: ".implode(", ", $stmt->errorInfo());
         }
     }
-
 }
 if($_POST){
     $name = $_POST['name']??'';
