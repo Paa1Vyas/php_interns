@@ -2,7 +2,7 @@
 include_once './db/conn.php';
 if($_POST){
     $name = $_POST['name']??'';
-    $city = $_POST['city']??'';
+    $city = $_POST['city']??'Ahemadabad';
     $address = $_POST['address']??'';
     $password = $_POST['pasword']??'';
     $hashed_password = password_hash($password,PASSWORD_DEFAULT);

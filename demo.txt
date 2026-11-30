@@ -1,0 +1,7 @@
+GIT 
+Project Title
+    Users and Usecase
+    DB Design
+    Project Sturcture
+    Features & Functionalities
+    Edge Cases

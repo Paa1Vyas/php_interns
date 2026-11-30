@@ -5,9 +5,13 @@
     <body>
         <?php
         include_once './db/conn.php';
-        $sql = "SELECT * FROM products WHERE deleted=0";
-        $stmt = $connect->query($sql);
-        $products = $stmt->fetchAll();
+        include_once './functions.php';
+        $sql = "SELECT * FROM products";
+        $products = fetch_data($connect,$sql);
+        // print_r($row);
+        // die;
+        // $stmt = $connect->query($sql);
+        // $products = $stmt->fetchAll();
         if(isset($_GET['message'])){
             echo $_GET['message'];
         }
