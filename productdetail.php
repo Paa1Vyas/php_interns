@@ -5,11 +5,17 @@
     <body>
         <?php
         include_once './db/conn.php';
+        include_once './functions.php';
         $id = $_GET['id'] ?? 0;
-        $sql = "SELECT * FROM products WHERE id = ?";
-        $stmt = $connect->prepare($sql);
-        $stmt->execute([$id]);
-        $product = $stmt->fetch();
+        $sql = "SELECT * FROM products WHERE id = :id";
+        $params = [
+            'id'=>$id
+        ];
+        $product = fetch_single_data($connect,$sql,$params);
+        print_r($product);
+        // $stmt = $connect->prepare($sql);
+        // $stmt->execute([$id]);
+        // $product = $stmt->fetch();
         if($product){
             echo "<h3>Product Details</h3>";
             echo "<p><strong>Name:</strong> ".$product['name']."</p>";
