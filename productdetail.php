@@ -23,6 +23,7 @@
             echo "<p><strong>Quantity:</strong> ".$product['quantity']."</p>";
             echo "<p><strong>Created at:</strong> ".$product['created_at']."</p>";
             echo "<p><strong>Updated at:</strong> ".$product['updated_at']."</p>";
+            echo "<p>Export to PDF: <a href='generate_report.php?id=".$product['id']."&redirectto=productdetail.php'>Download PDF</a></p>";
         }
         else{
             echo "<p>Product not found</p>";

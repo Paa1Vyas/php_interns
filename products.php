@@ -16,6 +16,7 @@
             echo $_GET['message'];
         }
         ?>
+    <button><a href="generate_report.php?redirectto=products.php">Export PDF</a></button>
     <table>
         <th>
             Name
