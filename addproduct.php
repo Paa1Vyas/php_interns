@@ -24,6 +24,11 @@
         // }
         ?>
         <h3>Add Product</h3>
+        <?php
+        session_start();
+        print_r($_SESSION);
+        ?>
+        <button><a href="logout.php">Logout</a></button>
         <form action="product_operations.php" method="POST">
             <label>Name:</label>
             <input type="text" name="name" value="<?= isset($product['name']) ? $product['name'] : '' ?>" required><br><br>
