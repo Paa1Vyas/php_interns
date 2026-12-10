@@ -10,7 +10,7 @@ if(!$conn){
     die("Connection failed: ".mysqli_connect_error());
 }
 else{
-    echo "Connection successful";
+    //echo "Connection successful";
 }
 // try {
 //     $connect = new PDO("mysql:host=$localhost;dbname=$database;charset=utf8mb4", $username, $password);

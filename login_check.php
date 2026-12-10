@@ -33,7 +33,9 @@ if($_POST){
     if(mysqli_num_rows($result) > 0){
         $row = mysqli_fetch_assoc($result);
         if(password_verify($password, $row['password'])){
-            $_SESSION['user_email'] = $row['email'];
+            //$_SESSION['user_email'] = $row['email'];
+            $_SESSION['isloggedin'] = true;
+            $_SESSION['user_id'] = $row['id'];
             Header("Location:check_otp.php");
             echo "Login Successful";
         }
