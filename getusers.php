@@ -1,18 +1,27 @@
 <?php
+header('Content-Type: application/json');
 include "./db/conn.php";
 session_start();
-if(!isset($_SESSION['isloggedin']) || $_SESSION['isloggedin'] !== true){
-    header("Location: login.php");
-    exit;
-}
-$sql = "SELECT * FROM users where role='user'";
-$result = mysqli_query($conn, $sql);
-// print_r($result);
-if(mysqli_num_rows($result) > 0){
-    while($row = mysqli_fetch_assoc($result)){
-        JSON_encode($row);
-        print_r($row);
-    }
-}
 
-?>
+// Select only safe columns (never send passwords to the frontend)
+$sql = "SELECT id, name, email, city, address FROM users WHERE role = 'user'";
+$result = mysqli_query($conn, $sql);
+
+$users = [];
+
+if ($result && mysqli_num_rows($result) > 0) {
+    while ($row = mysqli_fetch_assoc($result)) {
+        $users[] = $row; // Add each user to the array
+    }
+    echo json_encode([
+        'status' => 'success',
+        'data'   => $users
+    ]);
+} else {
+    echo json_encode([
+        'status'  => 'empty',
+        'message' => 'No users found',
+        'data'    => []
+    ]);
+}
+exit;
